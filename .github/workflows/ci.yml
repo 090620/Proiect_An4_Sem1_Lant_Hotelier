@@ -1,0 +1,104 @@
+name: CI
+
+# Ruleaza la fiecare push (pe orice branch) si la cerere, din fila Actions.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend (lint si format)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+
+  frontend:
+    name: Frontend (lint, format, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+
+  api-tests:
+    name: Teste API (Newman)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hotel
+          POSTGRES_PASSWORD: hotel
+          POSTGRES_DB: hotelexplorer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hotel -d hotelexplorer"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            postman/package-lock.json
+
+      - name: Pregateste backend-ul si baza de date
+        working-directory: backend
+        run: |
+          npm ci
+          cp .env.example .env
+          sed -i 's/\r$//' .env
+          npx prisma generate
+          npx prisma migrate deploy
+          npm run db:seed
+
+      - name: Porneste backend-ul
+        working-directory: backend
+        run: |
+          nohup node src/server.js > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/health > /dev/null; then
+              echo "Backend-ul a pornit"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend-ul nu a pornit"
+          cat server.log
+          exit 1
+
+      - name: Ruleaza testele Newman
+        working-directory: postman
+        run: |
+          npm ci
+          npm test
+
+      - name: Afiseaza logul backend-ului (doar la eroare)
+        if: failure()
+        run: cat backend/server.log

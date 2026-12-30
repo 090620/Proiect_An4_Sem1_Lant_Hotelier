@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import FormError from '../components/FormError.jsx';
 import GalleryImage from '../components/GalleryImage.jsx';
 import HotelReviews from '../components/HotelReviews.jsx';
+import ReservationForm from '../components/ReservationForm.jsx';
 import { EmptyState, Loading } from '../components/StateMessage.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { formatDateTime, formatPrice } from '../lib/format.js';
@@ -54,6 +56,8 @@ export default function HotelDetailPage() {
   const hotelApi = useApi(`/hotels/${id}`);
   const roomsApi = useApi(`/rooms?hotelId=${id}`);
   const servicesApi = useApi(`/services?hotelId=${id}`);
+  const offersApi = useApi('/offers');
+  const [bookingRoomId, setBookingRoomId] = useState(null);
 
   if (hotelApi.error) {
     return (
@@ -72,6 +76,10 @@ export default function HotelDetailPage() {
   const hotel = hotelApi.data.hotel;
   const rooms = roomsApi.data?.rooms ?? [];
   const services = servicesApi.data?.services ?? [];
+  // Ofertele se aplica la nivel de lant, deci se arata doar cele ale lantului hotelului.
+  const chainOffers = (offersApi.data?.offers ?? []).filter(
+    (offer) => offer.chainId === hotel.chainId,
+  );
 
   return (
     <section>
@@ -106,9 +114,26 @@ export default function HotelDetailPage() {
               <div className="price">
                 {formatPrice(room.price)} <small>/ noapte</small>
               </div>
+              <button
+                type="button"
+                className="button button-accent"
+                onClick={() => setBookingRoomId(room.id)}
+              >
+                Rezervă
+              </button>
             </article>
           ))}
         </div>
+        {rooms
+          .filter((room) => room.id === bookingRoomId)
+          .map((room) => (
+            <ReservationForm
+              key={room.id}
+              room={room}
+              offers={chainOffers}
+              onClose={() => setBookingRoomId(null)}
+            />
+          ))}
       </div>
 
       <div className="section">

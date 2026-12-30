@@ -7,6 +7,10 @@ import HotelDetailPage from './pages/HotelDetailPage.jsx';
 import ChainsPage from './pages/ChainsPage.jsx';
 import RoomsPage from './pages/RoomsPage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
+import OffersPage from './pages/OffersPage.jsx';
+import EventsPage from './pages/EventsPage.jsx';
+import GalleryPage from './pages/GalleryPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
@@ -26,6 +30,10 @@ export default function App() {
               <Route path="/chains" element={<ChainsPage />} />
               <Route path="/rooms" element={<RoomsPage />} />
               <Route path="/services" element={<ServicesPage />} />
+              <Route path="/offers" element={<OffersPage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
             </Route>
           </Route>
         </Routes>

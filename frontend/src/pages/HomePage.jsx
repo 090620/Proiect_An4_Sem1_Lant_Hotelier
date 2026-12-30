@@ -6,6 +6,10 @@ const SHORTCUTS = [
   { to: '/chains', title: 'Lanțuri', text: 'Lanțurile hoteliere și hotelurile fiecăruia.' },
   { to: '/rooms', title: 'Camere', text: 'Tipurile de camere și prețurile pe noapte.' },
   { to: '/services', title: 'Servicii', text: 'Serviciile oferite și hotelurile unde le găsești.' },
+  { to: '/offers', title: 'Oferte', text: 'Reduceri și coduri promoționale.' },
+  { to: '/events', title: 'Evenimente', text: 'Ce se întâmplă în lanțurile hoteliere.' },
+  { to: '/gallery', title: 'Galerie', text: 'Imagini din hotelurile noastre.' },
+  { to: '/profile', title: 'Profilul meu', text: 'Datele contului, poza și parola.' },
 ];
 
 export default function HomePage() {

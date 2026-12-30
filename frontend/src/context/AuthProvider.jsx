@@ -35,8 +35,13 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }
 
+  // Dupa ce profilul se schimba (nume, poza), contul din memorie se inlocuieste cu cel de la API.
+  function updateUser(nextUser) {
+    setUser(nextUser);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

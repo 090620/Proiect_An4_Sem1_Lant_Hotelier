@@ -1,8 +1,53 @@
 import { Link, useParams } from 'react-router-dom';
 import FormError from '../components/FormError.jsx';
+import GalleryImage from '../components/GalleryImage.jsx';
+import HotelReviews from '../components/HotelReviews.jsx';
 import { EmptyState, Loading } from '../components/StateMessage.jsx';
 import { useApi } from '../hooks/useApi.js';
-import { formatPrice } from '../lib/format.js';
+import { formatDateTime, formatPrice } from '../lib/format.js';
+
+// Imaginile hotelului; sectiunea nu apare daca hotelul nu are imagini.
+function HotelGallery({ hotelId }) {
+  const galleryApi = useApi(`/gallery?hotelId=${hotelId}`);
+  const images = galleryApi.data?.images ?? [];
+  if (galleryApi.loading || galleryApi.error || images.length === 0) {
+    return null;
+  }
+  return (
+    <div className="section">
+      <h2>Galerie</h2>
+      <div className="gallery-grid">
+        {images.map((image) => (
+          <GalleryImage key={image.id} image={image} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Evenimentele viitoare ale lantului din care face parte hotelul.
+function ChainEvents({ chainId }) {
+  const eventsApi = useApi(`/events?chainId=${chainId}&upcoming=true`);
+  const events = eventsApi.data?.events ?? [];
+  if (eventsApi.loading || eventsApi.error || events.length === 0) {
+    return null;
+  }
+  return (
+    <div className="section">
+      <h2>Evenimente viitoare</h2>
+      <ul className="link-list">
+        {events.map((event) => (
+          <li key={event.id}>
+            <Link to="/events">
+              {event.title}
+              <span>{formatDateTime(event.startsAt)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function HotelDetailPage() {
   const { id } = useParams();
@@ -82,6 +127,10 @@ export default function HotelDetailPage() {
           ))}
         </div>
       </div>
+
+      <HotelGallery hotelId={id} />
+      <ChainEvents chainId={hotel.chainId} />
+      <HotelReviews hotelId={id} />
     </section>
   );
 }

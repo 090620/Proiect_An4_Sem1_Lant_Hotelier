@@ -10,6 +10,8 @@ import roomsRouter from './routes/rooms.js';
 import servicesRouter from './routes/services.js';
 import offersRouter from './routes/offers.js';
 import reservationsRouter from './routes/reservations.js';
+import eventsRouter from './routes/events.js';
+import galleryRouter from './routes/gallery.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -26,6 +28,8 @@ app.use('/api/rooms', roomsRouter);
 app.use('/api/services', servicesRouter);
 app.use('/api/offers', offersRouter);
 app.use('/api/reservations', reservationsRouter);
+app.use('/api/events', eventsRouter);
+app.use('/api/gallery', galleryRouter);
 
 app.use(notFound);
 app.use(errorHandler);

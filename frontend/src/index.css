@@ -158,10 +158,6 @@ h1 {
   text-decoration: none;
 }
 
-.user-name {
-  font-weight: 500;
-}
-
 .role-tag {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
@@ -183,12 +179,6 @@ h1 {
     width: 100%;
     margin-left: 0;
     overflow-x: auto;
-  }
-}
-
-@media (max-width: 760px) {
-  .user-name {
-    display: none;
   }
 }
 
@@ -1108,4 +1098,77 @@ form input:focus,
 
 .picture-row .hint {
   margin-bottom: 0;
+}
+
+/* ---------- Rezervari ---------- */
+.reservation-form {
+  margin-top: 1.25rem;
+}
+
+.reservation-form h3 {
+  margin-top: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.estimate {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  background: #f6ead3;
+}
+
+.room-card .button {
+  margin-top: 0.9rem;
+}
+
+.reservation-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.reservation-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.reservation-main h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.reservation-main p {
+  margin: 0.25rem 0;
+}
+
+.reservation-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.status-pending {
+  background: #fdf1d6;
+  color: #7a5718;
+}
+
+.status-confirmed {
+  background: #def3e5;
+  color: #1d6b3a;
+}
+
+.status-rejected {
+  background: #fbe3e1;
+  color: var(--danger);
 }

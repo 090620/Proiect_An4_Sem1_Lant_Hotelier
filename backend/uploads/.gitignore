@@ -1,0 +1,3 @@
+# Pozele incarcate de utilizatori nu intra in Git; folderul ramane in repository.
+*
+!.gitignore

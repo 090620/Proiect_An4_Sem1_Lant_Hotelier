@@ -20,6 +20,16 @@ export function errorHandler(err, req, res, next) {
     return res.status(err.status).json({ error: err.message, details: err.details });
   }
 
+  // Erori la incarcarea fisierelor (multer): poza prea mare, camp gresit etc.
+  if (err.name === 'MulterError') {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'Poza este prea mare (maxim 2 MB)' });
+    }
+    return res
+      .status(400)
+      .json({ error: 'Incarcare invalida: alege o singura poza (campul "picture")' });
+  }
+
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'JSON invalid' });
   }

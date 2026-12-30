@@ -13,6 +13,8 @@ import reservationsRouter from './routes/reservations.js';
 import eventsRouter from './routes/events.js';
 import galleryRouter from './routes/gallery.js';
 import reviewsRouter from './routes/reviews.js';
+import profileRouter from './routes/profile.js';
+import { UPLOADS_DIR } from './utils/uploads.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -32,6 +34,17 @@ app.use('/api/reservations', reservationsRouter);
 app.use('/api/events', eventsRouter);
 app.use('/api/gallery', galleryRouter);
 app.use('/api/reviews', reviewsRouter);
+app.use('/api/profile', profileRouter);
+
+// Pozele de profil sunt publice, dar se servesc doar ca fisiere statice (fara listare de folder).
+app.use(
+  '/api/uploads',
+  express.static(UPLOADS_DIR, {
+    index: false,
+    dotfiles: 'ignore',
+    setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff'),
+  }),
+);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -123,7 +123,7 @@ h1 {
 }
 
 .nav-link {
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.7rem;
   border-radius: 999px;
   color: #cfd8e3;
   font-weight: 500;
@@ -155,18 +155,7 @@ h1 {
   align-items: center;
   gap: 0.5rem;
   color: #fff;
-}
-
-.user-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--navy);
-  font-size: 0.9rem;
-  font-weight: 700;
+  text-decoration: none;
 }
 
 .user-name {
@@ -184,7 +173,7 @@ h1 {
   text-transform: uppercase;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .header-inner {
     flex-wrap: wrap;
   }
@@ -195,7 +184,9 @@ h1 {
     margin-left: 0;
     overflow-x: auto;
   }
+}
 
+@media (max-width: 760px) {
   .user-name {
     display: none;
   }
@@ -821,4 +812,300 @@ form input:focus,
   margin: 0;
   color: var(--muted);
   font-size: 0.93rem;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--navy);
+  font-weight: 700;
+  object-fit: cover;
+}
+
+.avatar-small {
+  width: 30px;
+  height: 30px;
+  font-size: 0.9rem;
+}
+
+.avatar-large {
+  width: 96px;
+  height: 96px;
+  font-size: 2.4rem;
+}
+
+/* ---------- Butoane si mesaje suplimentare ---------- */
+.button-danger {
+  background: transparent;
+  border-color: #efc5c2;
+  color: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #fdf0ef;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.form-success {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #bfe0c9;
+  border-radius: 8px;
+  background: #eef8f1;
+  color: #1d6b3a;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Stele ---------- */
+.stars {
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.star {
+  color: #d3d9e1;
+}
+
+.star.on {
+  color: var(--accent);
+}
+
+/* ---------- Oferte ---------- */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.offer-card h2 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.offer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.discount {
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.offer-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.price-new {
+  color: var(--navy);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.price-old {
+  color: var(--muted);
+}
+
+.promo-code {
+  margin: 0.9rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  background: #fbf5e9;
+}
+
+/* ---------- Evenimente ---------- */
+.event-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.event-card {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.event-card.past {
+  opacity: 0.7;
+}
+
+.event-date {
+  flex: none;
+  display: grid;
+  align-content: center;
+  width: 70px;
+  height: 78px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.event-date strong {
+  font-size: 1.7rem;
+}
+
+.event-date span {
+  color: #f0d4a0;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event-body h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.event-body p {
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Galerie ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img,
+.gallery-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.gallery-fallback {
+  background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+  color: #d6dfea;
+  font-weight: 600;
+  text-align: center;
+}
+
+.gallery-item figcaption {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Recenzii ---------- */
+.review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.review-average {
+  color: var(--navy);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.review-new {
+  margin-bottom: 1.25rem;
+}
+
+.review-new h3 {
+  margin-top: 0;
+}
+
+.review-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-head .stars {
+  margin-left: auto;
+}
+
+.review-date {
+  font-size: 0.82rem;
+}
+
+.review-comment {
+  margin: 0.75rem 0;
+  white-space: pre-wrap;
+}
+
+/* ---------- Profil ---------- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.profile-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.picture-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hint {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+.picture-row .hint {
+  margin-bottom: 0;
 }

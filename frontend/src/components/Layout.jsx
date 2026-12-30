@@ -1,11 +1,15 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
+import Avatar from './Avatar.jsx';
 
 const NAV_LINKS = [
   { to: '/hotels', label: 'Hoteluri' },
   { to: '/chains', label: 'Lanțuri' },
   { to: '/rooms', label: 'Camere' },
   { to: '/services', label: 'Servicii' },
+  { to: '/offers', label: 'Oferte' },
+  { to: '/events', label: 'Evenimente' },
+  { to: '/gallery', label: 'Galerie' },
 ];
 
 export default function Layout() {
@@ -43,13 +47,11 @@ export default function Layout() {
           <div className="header-actions">
             {user ? (
               <>
-                <div className="user-chip">
-                  <span className="user-avatar" aria-hidden="true">
-                    {user.fullName.charAt(0).toUpperCase()}
-                  </span>
+                <Link to="/profile" className="user-chip" title="Profilul meu">
+                  <Avatar user={user} />
                   <span className="user-name">{user.fullName}</span>
                   {user.role === 'ADMIN' && <span className="role-tag">Admin</span>}
-                </div>
+                </Link>
                 <button type="button" className="button button-ghost" onClick={handleLogout}>
                   Ieșire
                 </button>

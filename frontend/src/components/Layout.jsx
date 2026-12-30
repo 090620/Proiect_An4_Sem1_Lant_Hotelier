@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: '/offers', label: 'Oferte' },
   { to: '/events', label: 'Evenimente' },
   { to: '/gallery', label: 'Galerie' },
+  { to: '/reservations', label: 'Rezervări' },
 ];
 
 export default function Layout() {
@@ -47,9 +48,13 @@ export default function Layout() {
           <div className="header-actions">
             {user ? (
               <>
-                <Link to="/profile" className="user-chip" title="Profilul meu">
+                <Link
+                  to="/profile"
+                  className="user-chip"
+                  title={`Profilul meu · ${user.fullName}`}
+                  aria-label={`Profilul meu: ${user.fullName}`}
+                >
                   <Avatar user={user} />
-                  <span className="user-name">{user.fullName}</span>
                   {user.role === 'ADMIN' && <span className="role-tag">Admin</span>}
                 </Link>
                 <button type="button" className="button button-ghost" onClick={handleLogout}>

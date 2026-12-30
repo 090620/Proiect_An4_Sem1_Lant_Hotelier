@@ -9,6 +9,7 @@ const SHORTCUTS = [
   { to: '/offers', title: 'Oferte', text: 'Reduceri și coduri promoționale.' },
   { to: '/events', title: 'Evenimente', text: 'Ce se întâmplă în lanțurile hoteliere.' },
   { to: '/gallery', title: 'Galerie', text: 'Imagini din hotelurile noastre.' },
+  { to: '/reservations', title: 'Rezervări', text: 'Rezervările tale și starea lor.' },
   { to: '/profile', title: 'Profilul meu', text: 'Datele contului, poza și parola.' },
 ];
 

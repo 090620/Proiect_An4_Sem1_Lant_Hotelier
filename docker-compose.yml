@@ -1,3 +1,18 @@
+# HotelExplorer
+#
+#   Doar baza de date (dezvoltare; backend si frontend rulezi local cu npm):
+#     docker compose up -d
+#
+#   Intreaga aplicatie in containere (demonstratie):
+#     docker compose --profile app up --build
+#     -> interfata: http://localhost:8080   API: http://localhost:3000/api/health
+#
+#   Oprire (datele se pastreaza):            docker compose --profile app down
+#   Oprire si stergerea datelor (baza + poze): docker compose --profile app down -v
+#
+# Valorile de mai jos sunt DOAR pentru demonstratie locala. Pentru alte valori creezi un fisier
+# .env langa acest fisier (de exemplu SESSION_SECRET=...), care nu intra in Git.
+
 services:
   db:
     image: postgres:16
@@ -11,6 +26,58 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotelexplorer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    container_name: hotelexplorer-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://hotel:hotel@db:5432/hotelexplorer?schema=public
+      FRONTEND_ORIGIN: http://localhost:8080
+      SESSION_SECRET: ${SESSION_SECRET:-schimba-cu-un-text-lung-si-aleator}
+      # Demonstratia ruleaza pe http://localhost, unde un cookie "secure" nu ar fi acceptat.
+      COOKIE_SECURE: "false"
+      # true = la pornire se creeaza conturile si datele demo (admin@hotelexplorer.ro etc.)
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads-data:/app/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    container_name: hotelexplorer-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
 
 volumes:
   db-data:
+  uploads-data:

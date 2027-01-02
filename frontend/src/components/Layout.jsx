@@ -48,6 +48,11 @@ export default function Layout() {
           <div className="header-actions">
             {user ? (
               <>
+                {user.role === 'ADMIN' && (
+                  <Link to="/admin" className="role-tag" title="Administrare">
+                    Admin
+                  </Link>
+                )}
                 <Link
                   to="/profile"
                   className="user-chip"
@@ -55,7 +60,6 @@ export default function Layout() {
                   aria-label={`Profilul meu: ${user.fullName}`}
                 >
                   <Avatar user={user} />
-                  {user.role === 'ADMIN' && <span className="role-tag">Admin</span>}
                 </Link>
                 <button type="button" className="button button-ghost" onClick={handleLogout}>
                   Ieșire

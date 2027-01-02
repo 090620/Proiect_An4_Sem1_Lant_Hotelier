@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor U as Utilizator
+    participant F as Frontend (React)
+    participant A as API (Express)
+    participant S as authService
+    participant DB as PostgreSQL
+
+    U->>F: Introduce email și parolă
+    F->>A: POST /api/auth/login
+    A->>A: Validare zod (loginSchema)
+    A->>S: login(email, parolă)
+    S->>DB: user.findUnique(email)
+    DB-->>S: utilizator sau null
+    S->>S: bcrypt.compare (și pentru email inexistent)
+    alt Date greșite
+        S-->>A: AppError 401
+        A-->>F: 401 „Email sau parola incorecta"
+        F-->>U: Afișează eroarea
+    else Date corecte
+        S-->>A: utilizator (fără parolă)
+        A->>A: regenerateSession și salvare userId
+        A-->>F: 200 {user} + cookie sid (HttpOnly)
+        F-->>U: Redirecționare, antet cu profil
+    end
+    Note over F,A: La fiecare cerere browserul trimite cookie-ul sid
+    F->>A: GET /api/auth/me
+    A->>DB: găsește utilizatorul din sesiune
+    A-->>F: 200 {user} (sesiune păstrată la refresh)

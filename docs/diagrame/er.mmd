@@ -1,0 +1,100 @@
+erDiagram
+    USER {
+        int id PK
+        string email UK
+        string passwordHash
+        string fullName
+        string profilePicture
+        enum role "USER, ADMIN"
+        datetime createdAt
+    }
+    CHAIN {
+        int id PK
+        string name
+        string description
+    }
+    HOTEL {
+        int id PK
+        string name
+        string city
+        string country
+        string address
+        string description
+        string image
+        int chainId FK
+    }
+    ROOM {
+        int id PK
+        string type
+        decimal price
+        string description
+        int hotelId FK
+    }
+    SERVICE {
+        int id PK
+        string name
+        string description
+        decimal price
+        string icon
+        int chainId FK
+    }
+    OFFER {
+        int id PK
+        string title
+        string description
+        decimal oldPrice
+        decimal newPrice
+        int discountPercent
+        string promoCode
+        int chainId FK
+    }
+    EVENT {
+        int id PK
+        string title
+        string description
+        string image
+        datetime startsAt
+        string location
+        int chainId FK
+    }
+    GALLERY_IMAGE {
+        int id PK
+        string imageName
+        string imagePath
+        int hotelId FK
+    }
+    REVIEW {
+        int id PK
+        string comment
+        int rating "1-5"
+        datetime createdAt
+        int hotelId FK
+        int userId FK
+    }
+    RESERVATION {
+        int id PK
+        date startDate
+        date endDate
+        string notes
+        enum status "PENDING, CONFIRMED, REJECTED"
+        decimal totalPrice
+        datetime createdAt
+        int userId FK
+        int roomId FK
+        int hotelId FK
+        int offerId FK "opțional"
+    }
+
+    CHAIN ||--o{ HOTEL : "are"
+    CHAIN ||--o{ SERVICE : "oferă"
+    CHAIN ||--o{ OFFER : "are"
+    CHAIN ||--o{ EVENT : "organizează"
+    HOTEL }o--o{ SERVICE : "include"
+    HOTEL ||--o{ ROOM : "are"
+    HOTEL ||--o{ GALLERY_IMAGE : "are"
+    HOTEL ||--o{ REVIEW : "primește"
+    HOTEL ||--o{ RESERVATION : "primește"
+    USER ||--o{ REVIEW : "scrie"
+    USER ||--o{ RESERVATION : "face"
+    ROOM ||--o{ RESERVATION : "este rezervată"
+    OFFER |o--o{ RESERVATION : "se aplică"

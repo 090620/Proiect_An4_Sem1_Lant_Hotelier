@@ -1,0 +1,43 @@
+sequenceDiagram
+    actor U as Utilizator
+    actor Ad as Administrator
+    participant F as Frontend (React)
+    participant A as API (Express)
+    participant S as reservationService
+    participant DB as PostgreSQL
+
+    U->>F: Alege hotel, cameră, date, ofertă
+    F->>A: POST /api/reservations
+    A->>A: requireAuth și validare zod (max 30 nopți)
+    A->>S: createReservation(user, date)
+    S->>DB: găsește camera și oferta
+    alt Cameră sau ofertă invalidă
+        S-->>A: AppError 400
+        A-->>F: 400 cu mesajul erorii
+    else Date valide
+        S->>S: calculează prețul total (nopți, reducere)
+        S->>DB: tranzacție Serializable: caută suprapuneri
+        alt Perioadă ocupată
+            DB-->>S: rezervare existentă
+            S-->>A: AppError 409
+            A-->>F: 409 „Camera este deja rezervata"
+        else Perioadă liberă
+            S->>DB: creează rezervarea (status PENDING)
+            DB-->>S: rezervarea
+            S-->>A: rezervarea cu prețul total
+            A-->>F: 201 {reservation}
+            F-->>U: Confirmare, apare în „Rezervările mele"
+        end
+    end
+
+    Ad->>F: Deschide rezervările din administrare
+    F->>A: PATCH /api/reservations/:id/status
+    A->>A: requireRole(ADMIN)
+    A->>S: setStatus(id, CONFIRMED sau REJECTED)
+    alt Nu mai este PENDING
+        S-->>A: AppError 409
+        A-->>F: 409 „Rezervarea a fost deja procesata"
+    else Este PENDING
+        S->>DB: actualizează statusul
+        A-->>F: 200 {reservation}
+    end

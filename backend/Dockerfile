@@ -1,5 +1,5 @@
 # Imaginea API-ului (Node.js + Express + Prisma).
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 
 # Prisma are nevoie de OpenSSL ca sa-si gaseasca motorul potrivit.
 RUN apt-get update \

@@ -6,7 +6,7 @@ export const SESSION_COOKIE_NAME = 'sid';
 export const sessionCookieOptions = {
   httpOnly: true,
   sameSite: 'lax',
-  secure: config.isProduction,
+  secure: config.cookieSecure,
   maxAge: 1000 * 60 * 60 * 24 * 7,
 };
 

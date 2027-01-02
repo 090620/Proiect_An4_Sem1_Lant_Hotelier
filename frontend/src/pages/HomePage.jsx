@@ -21,6 +21,13 @@ export default function HomePage() {
   }
 
   const firstName = user?.fullName.split(' ')[0];
+  const shortcuts =
+    user?.role === 'ADMIN'
+      ? [
+          ...SHORTCUTS,
+          { to: '/admin', title: 'Administrare', text: 'Adaugă, modifică și șterge datele.' },
+        ]
+      : SHORTCUTS;
 
   return (
     <>
@@ -49,7 +56,7 @@ export default function HomePage() {
       </section>
       {user && (
         <section className="shortcut-grid">
-          {SHORTCUTS.map((shortcut) => (
+          {shortcuts.map((shortcut) => (
             <Link key={shortcut.to} to={shortcut.to} className="card shortcut">
               <h2>{shortcut.title}</h2>
               <p>{shortcut.text}</p>

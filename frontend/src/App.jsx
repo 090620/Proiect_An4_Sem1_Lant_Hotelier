@@ -12,6 +12,9 @@ import EventsPage from './pages/EventsPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import ReservationsPage from './pages/ReservationsPage.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
+import AdminPage from './pages/AdminPage.jsx';
+import AdminResourcePage from './pages/AdminResourcePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
@@ -36,6 +39,10 @@ export default function App() {
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/reservations" element={<ReservationsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/admin/:resource" element={<AdminResourcePage />} />
+              </Route>
             </Route>
           </Route>
         </Routes>
